@@ -148,19 +148,32 @@
       gap: 36px;
       align-items: center;
     }
-    .hero-badge {
-      display: block;
-      padding: 0;
-      background: none;
-      border: none;
-      border-radius: 0;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #e2e8f0;
-      margin: 0 0 12px 0;
-    }
+  .hero-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0 0 14px 0;
+}
+.hero-company {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.hero-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  color: #bfdbfe;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
     .hero-badge-dot {
       width: 7px;
       height: 7px;
@@ -891,7 +904,8 @@
     <div class="container hero-grid">
       <div>
         <div class="hero-badge">
-          PT Malaka Niaga Utama &bull; Industrial Procurement Hub
+          <span class="hero-company">PT. Malaka Niaga Utama</span>
+          <span class="hero-tagline">Industrial Procurement Hub</span>
         </div>
         <h1 class="hero-title">
           Merintis <span class="hl">Keunggulan</span> dalam Pengadaan <span class="hl">Barang &amp; Material</span> Industri

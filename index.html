@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PT Malaka Niaga Utama - Pengadaan Barang &amp; Material Industri</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0b3970;
+      --dark: #071f3d;
+      --green: #08a66a;
+      --green-dark: #068957;
+      --accent-gold: #facc15;
+      --text: #17324d;
+      --muted: #66788c;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --bg-light: #f8fafc;
+      --card-bg: #f4f8fd;
+      --cta-blue: #0072ce;
+      --radius: 6px;
+      --shadow-sm: 0 2px 8px rgba(7, 31, 61, 0.06);
+      --shadow-md: 0 12px 26px -8px rgba(7, 31, 61, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sora', Arial, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* =========================
+       TOP NAVBAR
+       ========================= */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--navy);
+      background: var(--bg-light);
+    }
+    .nav-links a.active {
+      color: var(--navy);
+      font-weight: 700;
+      background: #eff6ff;
+    }
+    .nav-links a.nav-cta {
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .nav-links a.nav-cta:hover {
+      background: var(--green-dark);
+      color: #ffffff;
+    }
+
+    /* =========================
+       HERO BANNER
+       ========================= */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(125deg, #071f3d 0%, #0b3970 55%, #0c4a6e 100%);
+      color: #ffffff;
+      overflow: hidden;
+      padding: 62px 0 68px;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(8, 166, 106, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 14% 86%, rgba(250, 204, 21, 0.12) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .hero-title .hl { color: var(--accent-gold); }
+    .hero-subtitle {
+      margin: 0 0 26px;
+      font-size: clamp(13.5px, 1.5vw, 15.5px);
+      color: #dbeafe;
+      max-width: 600px;
+      line-height: 1.65;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--green);
+      color: #ffffff;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--green);
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .btn-hero-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn-hero-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-hero-outline:hover { background: rgba(255, 255, 255, 0.18); border-color: #ffffff; }
+
+    .hero-stat-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 22px;
+      backdrop-filter: blur(6px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .hero-stat-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(7, 31, 61, 0.35);
+    }
+    .hero-stat-num { font-size: 22px; font-weight: 800; color: var(--accent-gold); line-height: 1.15; }
+    .hero-stat-label { font-size: 11px; color: #cbd5e1; margin-top: 3px; line-height: 1.35; }
+
+    /* VALUE STRIP */
+    .values-section {
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 28px 0;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .value-card {
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .value-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .value-title { font-size: 13px; font-weight: 700; color: var(--dark); margin: 0 0 3px; }
+    .value-desc { font-size: 11.5px; color: var(--muted); margin: 0; line-height: 1.45; }
+
+    /* SLIDER SECTIONS */
+    .section-block { padding: 44px 0 12px; }
+    .section-block.alt {
+      background: var(--bg-light);
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 44px 0;
+      margin-top: 34px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section-badge {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .section-subtitle { margin: 6px 0 0; font-size: 13px; color: var(--muted); max-width: 640px; }
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .section-link:hover { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .slider-shell { position: relative; }
+    .slider-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 2px 10px;
+    }
+    .slider-track::-webkit-scrollbar { display: none; }
+    .slider-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-55%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--dark);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      z-index: 5;
+      transition: all 0.15s ease;
+    }
+    .slider-nav-btn:hover { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .slider-nav-btn.prev { left: -10px; }
+    .slider-nav-btn.next { right: -10px; }
+
+    /* Category Card */
+    .cat-card {
+      flex: 0 0 210px;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cat-card:hover { transform: translateY(-3px); border-color: var(--navy); box-shadow: var(--shadow-md); }
+    .cat-img-wrap {
+      width: 100%;
+      aspect-ratio: 1.4 / 1;
+      border: 1px solid var(--line-soft);
+      border-radius: 5px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .cat-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.2s ease;
+      display: block;
+    }
+    .cat-card:hover .cat-img-wrap img { filter: grayscale(0%); }
+    .cat-tag { font-size: 10px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px; }
+    .cat-name { font-size: 13.5px; font-weight: 700; color: var(--dark); margin: 0 0 4px; line-height: 1.3; }
+    .cat-meta { font-size: 11px; color: var(--muted); margin: 0; }
+
+    /* Brand Card */
+    .brand-card {
+      flex: 0 0 185px;
+      background: var(--card-bg);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .brand-card:hover { transform: translateY(-3px); background: #ffffff; border-color: var(--navy); box-shadow: var(--shadow-sm); }
+    .brand-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      margin-bottom: 12px;
+    }
+    .brand-icon-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(100%); transition: filter 0.2s ease; }
+    .brand-card:hover .brand-icon-wrap img { filter: grayscale(0%); }
+    .brand-name { font-size: 13.5px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-bottom: 7px; line-height: 1.3; }
+    .brand-country { font-size: 10px; font-weight: 600; color: var(--navy); background: #e0f2fe; padding: 2px 8px; border-radius: 50px; }
+
+    /* Industry Card */
+    .industry-card {
+      flex: 0 0 250px;
+      background: #f8fafc;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .industry-card:hover { transform: translateY(-3px); background: #ffffff; border-color: var(--navy); box-shadow: var(--shadow-md); }
+    .industry-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #0369a1;
+      color: #ffffff;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .industry-name { font-size: 15px; font-weight: 700; color: var(--dark); margin: 0 0 6px; line-height: 1.3; }
+    .industry-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 14px;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .industry-cta { font-size: 11.5px; font-weight: 700; color: #0369a1; }
+
+    /* CTA BAND */
+    .cta-band {
+      margin: 46px 0 42px;
+      background: linear-gradient(120deg, #0b3970 0%, #071f3d 100%);
+      border-radius: 10px;
+      padding: 32px 30px;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-band h2 { margin: 0 0 6px; font-size: clamp(19px, 2.5vw, 24px); font-weight: 800; }
+    .cta-band p { margin: 0; font-size: 13px; color: #cbd5e1; max-width: 560px; }
+    .cta-band-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .slider-loading { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 12.5px; width: 100%; }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--dark);
+      color: #cbd5e1;
+      padding: 46px 0 24px;
+      border-top: 1px solid #1e293b;
+      margin-top: 20px;
+    }
+    .footer-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.6fr;
+      gap: 36px;
+    }
+    .footer-brand h3 { color: #fff; font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+    .footer-brand p { font-size: 13px; line-height: 1.6; margin: 0; color: #94a3b8; }
+    .footer-col h4 { color: #fff; font-size: 13.5px; font-weight: 700; margin: 0 0 14px; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 9px; }
+    .footer-links a { color: #94a3b8; font-size: 13px; transition: color 0.15s ease; }
+    .footer-links a:hover { color: #fff; }
+    .footer-contact-line { font-size: 13px; line-height: 1.75; color: #94a3b8; margin: 0; }
+    .footer-contact-line a { color: #38bdf8; }
+    .footer-contact-line a:hover { text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 36px auto 0;
+      padding: 20px 16px 0;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94a3b8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-container { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .nav-brand span { font-size: 14px; }
+      .nav-links a { padding: 6px 10px; font-size: 12px; }
+      .nav-links a.hide-mobile { display: none; }
+      .hero-banner { padding: 40px 0 46px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .slider-nav-btn { display: none; }
+      .cat-card { flex: 0 0 175px; }
+      .brand-card { flex: 0 0 160px; }
+      .industry-card { flex: 0 0 225px; }
+      .cta-band { padding: 24px 20px; }
+      .footer-container { grid-template-columns: 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo-box">M</div>
+        <span>Malaka Niaga Utama</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="active">Tentang Kami</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="#brandSlider" class="hide-mobile">Brand</a>
+        <a href="#industrySlider" class="hide-mobile">Industri</a>
+        <a id="navWaBtn" href="https://wa.me/6282261995161" target="_blank" rel="noopener" class="nav-cta">Hubungi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          PT Malaka Niaga Utama &bull; Industrial Procurement
+        </div>
+        <h1 class="hero-title">
+          Merintis <span class="hl">Keunggulan</span> dalam Pengadaan <span class="hl">Barang &amp; Material</span> Industri
+        </h1>
+        <p class="hero-subtitle">
+          Menghadirkan solusi pengadaan standar EPC global, mengutamakan keselamatan kerja, dan menjamin keandalan operasional di setiap proyek dari hub strategis Aceh.
+        </p>
+        <div class="hero-actions">
+          <a href="katalog.html" class="btn-hero-primary">Jelajahi Katalog &rarr;</a>
+          <a id="heroWaBtn" href="https://wa.me/6282261995161" target="_blank" rel="noopener" class="btn-hero-outline">
+            Hubungi Tim Sales (WA)
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stat-panel" aria-label="Ringkasan Kapabilitas">
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">8+</div>
+          <div class="hero-stat-label">Kategori Produk Utama</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Sektor Industri Dilayani</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">CoC</div>
+          <div class="hero-stat-label">Jaminan Produk Otentik &amp; MSDS</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">K3</div>
+          <div class="hero-stat-label">ISO 45001 &amp; SMK3 Compliant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE HIGHLIGHTS -->
+  <section class="values-section">
+    <div class="container values-grid">
+      <div class="value-card">
+        <div class="value-icon">✓</div>
+        <div>
+          <h3 class="value-title">Jalur Resmi &amp; Otentik</h3>
+          <p class="value-desc">Suplai langsung dari principal global lengkap dengan Certificate of Conformity (CoC).</p>
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🛡</div>
+        <div>
+          <h3 class="value-title">Standar Keselamatan K3</h3>
+          <p class="value-desc">Seluruh proses pengadaan dan produk mengacu pada standar ISO 45001 &amp; SMK3.</p>
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚓</div>
+        <div>
+          <h3 class="value-title">Hub Logistik Aceh</h3>
+          <p class="value-desc">Operasional terintegrasi di Lhokseumawe &amp; Krueng Geukueh Port untuk distribusi cepat.</p>
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <div>
+          <h3 class="value-title">RFQ &amp; Quotation Cepat</h3>
+          <p class="value-desc">Pengajuan banyak item sekaligus melalui katalog digital, WhatsApp, atau email resmi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDER 1: KATEGORI (8) -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-badge">Katalog Pengadaan</span>
+          <h2 class="section-title">Jelajahi Kategori Produk</h2>
+          <p class="section-subtitle">Delapan kategori utama perlengkapan industri, keselamatan kerja, dan kebutuhan operasional proyek.</p>
+        </div>
+        <a href="katalog.html" class="section-link">Lihat Semua Katalog &rarr;</a>
+      </div>
+
+      <div class="slider-shell">
+        <button type="button" class="slider-nav-btn prev" onclick="scrollSlider('catSlider', -440)" aria-label="Geser kiri">&lsaquo;</button>
+        <div id="catSlider" class="slider-track">
+          <div class="slider-loading">Memuat kategori produk...</div>
+        </div>
+        <button type="button" class="slider-nav-btn next" onclick="scrollSlider('catSlider', 440)" aria-label="Geser kanan">&rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDER 2: BRAND (8 UNGGULAN) -->
+  <section class="section-block alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-badge">Jalur Resmi Distributor</span>
+          <h2 class="section-title">Principal &amp; Official Brands</h2>
+          <p class="section-subtitle">Sebagian brand global pilihan yang didukung sertifikasi resmi dan layanan teknis manufaktur.</p>
+        </div>
+        <a href="katalog.html?tab=brand" class="section-link">Lihat Semua Brand &rarr;</a>
+      </div>
+
+      <div class="slider-shell">
+        <button type="button" class="slider-nav-btn prev" onclick="scrollSlider('brandSlider', -420)" aria-label="Geser kiri">&lsaquo;</button>
+        <div id="brandSlider" class="slider-track">
+          <div class="slider-loading">Memuat brand unggulan...</div>
+        </div>
+        <button type="button" class="slider-nav-btn next" onclick="scrollSlider('brandSlider', 420)" aria-label="Geser kanan">&rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDER 3: INDUSTRY (12 SEKTOR) -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-badge">Spesialisasi Pasar</span>
+          <h2 class="section-title">Solusi Berdasarkan Sektor Industri</h2>
+          <p class="section-subtitle">Dua belas sektor industri prioritas dengan kebutuhan pengadaan berstandar teknis dan regulasi ketat.</p>
+        </div>
+        <a href="katalog.html?tab=industry" class="section-link">Buka Katalog Sektor &rarr;</a>
+      </div>
+
+      <div class="slider-shell">
+        <button type="button" class="slider-nav-btn prev" onclick="scrollSlider('industrySlider', -500)" aria-label="Geser kiri">&lsaquo;</button>
+        <div id="industrySlider" class="slider-track">
+          <div class="slider-loading">Memuat sektor industri...</div>
+        </div>
+        <button type="button" class="slider-nav-btn next" onclick="scrollSlider('industrySlider', 500)" aria-label="Geser kanan">&rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Siap Mengajukan Penawaran Harga (RFQ)?</h2>
+        <p>Kirim daftar kebutuhan proyek Anda—tim sales PT Malaka Niaga Utama siap membantu ketersediaan stok, dokumen CoC/MSDS, dan lead time pengiriman.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a id="ctaWaBtn" href="https://wa.me/6282261995161" target="_blank" rel="noopener" class="btn-hero-primary">WhatsApp 0822-6199-5161</a>
+        <a id="ctaEmailBtn" href="mailto:sales@malakaniagautama.co.id" class="btn-hero-outline">Email Sales</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>PT Malaka Niaga Utama</h3>
+        <p>Mitra terpercaya penyedia solusi pengadaan barang dan jasa industri, oil &amp; gas, serta infrastruktur berstandar internasional.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Tentang Kami</a></li>
+          <li><a href="katalog.html">Katalog Pengadaan</a></li>
+          <li><a href="katalog.html?tab=brand">Official Brands</a></li>
+          <li><a href="katalog.html?tab=industry">Sektor Industri</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul class="footer-links">
+          <li><a href="katalog.html">Industrial Supply</a></li>
+          <li><a href="katalog.html?q=safety">Safety &amp; PPE</a></li>
+          <li><a href="katalog.html?q=valve">Piping &amp; Valves</a></li>
+          <li><a href="katalog.html?q=machinery">Heavy Machinery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Operasional &amp; Kontak</h4>
+        <p class="footer-contact-line">
+          <strong>Hub Support:</strong> Lhokseumawe &amp; Krueng Geukueh Port, Aceh<br>
+          <strong>WhatsApp:</strong> <a id="footerWaLink" href="https://wa.me/6282261995161" target="_blank" rel="noopener">0822-6199-5161</a><br>
+          <strong>Email:</strong> <a id="footerEmailLink" href="mailto:sales@malakaniagautama.co.id">sales@malakaniagautama.co.id</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 PT Malaka Niaga Utama. All rights reserved.</span>
+      <span>ISO 45001 &amp; SMK3 Compliant</span>
+    </div>
+  </footer>
+
+  <script>
+    var API_URL = 'https://script.google.com/macros/s/AKfycbx1ioG80pm3U_kahDLq_Ug3SufvbMrKDngAReYxuuvoOdHQ7Dhwg3VCpIXzjB0g3tk9pQ/exec';
+    var DEFAULT_IMG = 'https://via.placeholder.com/400x267?text=Malaka+Niaga+Utama';
+    var DEFAULT_WA = '6282261995161';
+    var DEFAULT_EMAIL = 'sales@malakaniagautama.co.id';
+
+    var MAX_CATEGORIES = 8;
+    var MAX_BRANDS = 8;
+    var MAX_INDUSTRIES = 12;
+
+    function esc(v) {
+      return String(v || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function scrollSlider(id, amount) {
+      var el = document.getElementById(id);
+      if (el) el.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    function applyContacts(settings) {
+      var rawWa = (settings && settings.whatsapp) ? String(settings.whatsapp) : DEFAULT_WA;
+      var digits = rawWa.replace(/\D/g, '');
+      if (digits.indexOf('0') === 0) digits = '62' + digits.substring(1);
+      var wa = digits || DEFAULT_WA;
+      var email = (settings && settings.email) ? String(settings.email).trim() : DEFAULT_EMAIL;
+
+      var waUrl = 'https://wa.me/' + wa;
+      var emailUrl = 'mailto:' + email;
+
+      ['navWaBtn', 'heroWaBtn', 'ctaWaBtn', 'footerWaLink'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+      ['ctaEmailBtn', 'footerEmailLink'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.href = emailUrl;
+      });
+      var fEmail = document.getElementById('footerEmailLink');
+      if (fEmail) fEmail.innerText = email;
+    }
+
+    function renderHeroCategories(products) {
+      var container = document.getElementById('catSlider');
+      var map = {};
+      var order = [];
+
+      (products || []).forEach(function(p) {
+        var cat = (p.category || '').trim() || 'Kategori Lainnya';
+        if (!map[cat]) {
+          map[cat] = { name: cat, image: p.image || '', count: 0 };
+          order.push(cat);
+        }
+        map[cat].count += 1;
+        if (!map[cat].image && p.image) map[cat].image = p.image;
+      });
+
+      var categories = order.slice(0, MAX_CATEGORIES).map(function(k) { return map[k]; });
+      if (!categories.length) {
+        container.innerHTML = '<div class="slider-loading">Belum ada kategori aktif di katalog.</div>';
+        return;
+      }
+
+      container.innerHTML = categories.map(function(c) {
+        var img = c.image || DEFAULT_IMG;
+        var href = 'katalog.html?cat=' + encodeURIComponent(c.name);
+        return '' +
+          '<a class="cat-card" href="' + esc(href) + '">' +
+            '<div class="cat-img-wrap">' +
+              '<img src="' + esc(img) + '" alt="' + esc(c.name) + '" loading="lazy" onerror="this.onerror=null; this.src=\'' + DEFAULT_IMG + '\';">' +
+            '</div>' +
+            '<div class="cat-tag">Kategori</div>' +
+            '<h3 class="cat-name">' + esc(c.name) + '</h3>' +
+            '<p class="cat-meta">' + c.count + ' kelompok produk</p>' +
+          '</a>';
+      }).join('');
+    }
+
+    function renderHeroBrands(brands) {
+      var container = document.getElementById('brandSlider');
+      var all = brands || [];
+      var featured = all.filter(function(b) {
+        return b.featured === true || String(b.featured || '').toUpperCase() === 'TRUE';
+      });
+      var list = (featured.length ? featured : all).slice(0, MAX_BRANDS);
+
+      if (!list.length) {
+        container.innerHTML = '<div class="slider-loading">Belum ada data brand.</div>';
+        return;
+      }
+
+      var defaultIcon = '<svg width="26" height="26" fill="#0b3970" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>';
+
+      container.innerHTML = list.map(function(b) {
+        var name = b.name || 'Brand';
+        var sub = b.category || 'Industrial Supply';
+        var country = b.country || 'Global';
+        var logo = b.logo || '';
+        var href = 'katalog.html?brand=' + encodeURIComponent(name);
+        return '' +
+          '<a class="brand-card" href="' + esc(href) + '">' +
+            '<div class="brand-icon-wrap">' +
+              (logo ? '<img src="' + esc(logo) + '" alt="' + esc(name) + '" loading="lazy">' : defaultIcon) +
+            '</div>' +
+            '<div class="brand-name">' + esc(name) + '</div>' +
+            '<div class="brand-sub">' + esc(sub) + '</div>' +
+            '<div class="brand-country">' + esc(country) + '</div>' +
+          '</a>';
+      }).join('');
+    }
+
+    function renderHeroIndustries(industries) {
+      var container = document.getElementById('industrySlider');
+      var list = (industries || []).slice(0, MAX_INDUSTRIES);
+
+      if (!list.length) {
+        container.innerHTML = '<div class="slider-loading">Belum ada data sektor industri.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(function(ind) {
+        var name = ind.name || 'Industri';
+        var desc = ind.description || 'Solusi pengadaan industri terintegrasi.';
+        var icon = ind.icon || '🏭';
+        var href = 'katalog.html?industry=' + encodeURIComponent(name);
+        return '' +
+          '<a class="industry-card" href="' + esc(href) + '">' +
+            '<div class="industry-icon-box">' + esc(icon) + '</div>' +
+            '<h3 class="industry-name">' + esc(name) + '</h3>' +
+            '<p class="industry-desc">' + esc(desc) + '</p>' +
+            '<span class="industry-cta">Lihat Katalog Sektor &rarr;</span>' +
+          '</a>';
+      }).join('');
+    }
+
+    function loadHeroData() {
+      fetch(API_URL + '?action=data')
+        .then(function(r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function(d) {
+          d = d || {};
+          applyContacts(d.settings || {});
+          renderHeroCategories(d.products || []);
+          renderHeroBrands(d.brands || []);
+          renderHeroIndustries(d.industries || []);
+        })
+        .catch(function() {
+          var msg = '<div class="slider-loading">Gagal memuat data dari Google Sheets. Pastikan Code_API.gs sudah di-deploy sebagai Web App (akses: Anyone).</div>';
+          document.getElementById('catSlider').innerHTML = msg;
+          document.getElementById('brandSlider').innerHTML = msg;
+          document.getElementById('industrySlider').innerHTML = msg;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      applyContacts({});
+      loadHeroData();
+    });
+  </script>
+</body>
+</html>

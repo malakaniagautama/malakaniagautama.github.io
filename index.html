@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/jpeg" href="logo-malaka.jpg">
   <title>PT Malaka Niaga Utama - Pengadaan Barang &amp; Material Industri</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,18 +149,24 @@
       align-items: center;
     }
     .hero-badge {
-  display: block;
-  padding: 0;
-  background: none;
-  border: none;
-  border-radius: 0;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #e2e8f0;
-  margin: 0 0 12px 0;
-}
+      display: block;
+      padding: 0;
+      background: none;
+      border: none;
+      border-radius: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin: 0 0 12px 0;
+    }
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
     .hero-title {
       margin: 0 0 14px;
       font-size: clamp(26px, 4vw, 42px);
@@ -531,25 +538,352 @@
       .cta-band { padding: 24px 20px; }
       .footer-container { grid-template-columns: 1fr; gap: 24px; }
     }
+  
+    /* === SHARED NAVBAR V2 (LOGO + BURGER + SEARCH + ACCOUNT + RFQ) === */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .nav-burger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: var(--dark);
+      border-radius: 6px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .nav-burger:hover { background: var(--bg-light); }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-logo-img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .nav-desktop-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      margin-right: 6px;
+    }
+    .nav-desktop-links a {
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .nav-desktop-links a:hover { color: var(--navy); background: var(--bg-light); }
+    .nav-desktop-links a.active { color: var(--navy); font-weight: 700; background: #eff6ff; }
+    .nav-right-icons {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .nav-icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: var(--dark);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-icon-btn:hover { background: var(--bg-light); color: var(--navy); }
+    .nav-rfq-badge {
+      position: absolute;
+      top: 3px;
+      right: 2px;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+      border: 2px solid #ffffff;
+      line-height: 1;
+    }
+    .nav-rfq-badge.empty { background: #94a3b8; }
+    .nav-cta-desktop {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 5px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-left: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .nav-cta-desktop:hover { background: var(--green-dark); }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background: #ffffff;
+      border-top: 1px solid var(--line-soft);
+      box-shadow: 0 12px 24px rgba(7, 31, 61, 0.12);
+      padding: 10px 16px 14px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 11px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .mobile-drawer a:last-child { border-bottom: 0; }
+    .mobile-drawer a.active { color: var(--navy); font-weight: 700; background: #eff6ff; }
+    .mobile-drawer a.drawer-wa {
+      margin-top: 10px;
+      text-align: center;
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 700;
+      border-bottom: 0;
+    }
+
+    /* Quick Search Bar Dropdown */
+    .nav-search-drop {
+      display: none;
+      background: var(--bg-light);
+      border-top: 1px solid var(--line-soft);
+      padding: 10px 0;
+    }
+    .nav-search-drop.open { display: block; }
+    .nav-search-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-search-form input {
+      flex: 1;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      outline: none;
+    }
+    .nav-search-form input:focus { border-color: var(--navy); }
+    .nav-search-form button {
+      height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Account Modal (also ensure styles exist on index.html) */
+    .mnu-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 31, 61, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1100;
+    }
+    .mnu-modal-backdrop.open { display: flex; }
+    .mnu-modal-dialog {
+      width: min(440px, 100%);
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 24px 48px rgba(7, 31, 61, 0.25);
+      overflow: hidden;
+    }
+    .mnu-modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+    }
+    .mnu-modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--dark); }
+    .mnu-modal-close { border: 0; background: transparent; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+    .mnu-modal-body { padding: 16px 18px; }
+    .mnu-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .mnu-field label { font-size: 11.5px; font-weight: 700; color: var(--dark); }
+    .mnu-field input {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .mnu-field input:focus { border-color: var(--navy); }
+    .mnu-modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--line-soft);
+      background: var(--bg-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .mnu-btn-save {
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mnu-btn-cancel {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mnu-acc-note { font-size: 11.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+    .mnu-acc-saved { display: none; font-size: 12px; font-weight: 600; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 8px 10px; border-radius: 5px; margin-top: 8px; }
+    .mnu-acc-saved.show { display: block; }
+
+    @media (max-width: 768px) {
+      .nav-burger { display: inline-flex; }
+      .nav-desktop-links, .nav-cta-desktop { display: none; }
+      .nav-brand span { display: none; }
+      .nav-logo-img { width: 34px; height: 34px; }
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR V2 -->
   <header class="site-nav">
     <div class="container nav-inner">
-      <a href="index.html" class="nav-brand">
-        <div class="nav-logo-box">M</div>
-        <span>Malaka Niaga Utama</span>
-      </a>
-      <nav class="nav-links" aria-label="Navigasi Utama">
+      <div class="nav-left">
+        <button type="button" class="nav-burger" onclick="toggleMobileMenu()" aria-label="Menu navigasi">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="index.html" class="nav-brand">
+          <img src="logo-malaka.jpg" alt="PT Malaka Niaga Utama" class="nav-logo-img">
+          <span>Malaka Niaga Utama</span>
+        </a>
+      </div>
+
+      <nav class="nav-desktop-links" aria-label="Navigasi Utama">
         <a href="index.html" class="active">Tentang Kami</a>
         <a href="katalog.html">Katalog</a>
-        <a href="#brandSlider" class="hide-mobile">Brand</a>
-        <a href="#industrySlider" class="hide-mobile">Industri</a>
-        <a id="navWaBtn" href="https://wa.me/6282261995161" target="_blank" rel="noopener" class="nav-cta">Hubungi</a>
+        <a href="#brandSlider">Brand</a>
+        <a href="#industrySlider">Industri</a>
       </nav>
+
+      <div class="nav-right-icons">
+        <button type="button" class="nav-icon-btn" onclick="toggleNavSearch()" aria-label="Cari produk" title="Cari">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+        <button type="button" class="nav-icon-btn" onclick="openAccountModal()" aria-label="Akun & Registrasi" title="Akun / Registrasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
+          </svg>
+        </button>
+        <button type="button" class="nav-icon-btn" onclick="window.location.href='katalog.html?openRfq=1'" aria-label="Daftar RFQ" title="Daftar RFQ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="2.5" width="16" height="19" rx="2.5" stroke="#f97316" stroke-width="2" fill="white" />
+            <line x1="7.5" y1="7" x2="16.5" y2="7" stroke="#0b3970" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="7.5" y1="10.8" x2="16.5" y2="10.8" stroke="#0b3970" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="7.5" y1="14.6" x2="16.5" y2="14.6" stroke="#0b3970" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span id="navRfqBadge" class="nav-rfq-badge empty">0</span>
+        </button>
+        <a id="navWaBtn" href="https://wa.me/6282261995161" target="_blank" rel="noopener" class="nav-cta-desktop">Hubungi</a>
+      </div>
     </div>
+
+    <!-- Quick Search Dropdown -->
+    <div id="navSearchDrop" class="nav-search-drop">
+      <div class="container">
+        <form class="nav-search-form" onsubmit="return submitNavSearch(event)">
+          <input id="navSearchInput" type="search" placeholder="Cari produk, brand, SKU, atau kategori...">
+          <button type="submit">Cari</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu Mobile">
+      <a href="index.html" class="active" onclick="closeMobileMenu()">Tentang Kami</a>
+      <a href="katalog.html" onclick="closeMobileMenu()">Katalog Produk</a>
+      <a href="#brandSlider" onclick="closeMobileMenu()">Brand Resmi</a>
+      <a href="#industrySlider" onclick="closeMobileMenu()">Sektor Industri</a>
+      <a id="drawerWaBtn" href="https://wa.me/6282261995161" target="_blank" rel="noopener" class="drawer-wa">Hubungi via WhatsApp</a>
+    </nav>
   </header>
 
   <!-- HERO BANNER -->
@@ -557,7 +891,6 @@
     <div class="container hero-grid">
       <div>
         <div class="hero-badge">
-          <span class="hero-badge-dot"></span>
           PT Malaka Niaga Utama &bull; Industrial Procurement
         </div>
         <h1 class="hero-title">
@@ -569,7 +902,7 @@
         <div class="hero-actions">
           <a href="katalog.html" class="btn-hero-primary">Jelajahi Katalog &rarr;</a>
           <a id="heroWaBtn" href="https://wa.me/6282261995161" target="_blank" rel="noopener" class="btn-hero-outline">
-            Hubungi Tim Sales
+            Hubungi Tim Sales (WA)
           </a>
         </div>
       </div>
@@ -913,6 +1246,142 @@
       applyContacts({});
       loadHeroData();
     });
+  </script>
+
+  <!-- MODAL AKUN / REGISTRASI PERUSAHAAN -->
+  <div class="mnu-modal-backdrop" id="accountModal" onclick="if(event.target===this) closeAccountModal()">
+    <div class="mnu-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="accModalTitle">
+      <div class="mnu-modal-head">
+        <h3 id="accModalTitle">Akun / Profil Perusahaan</h3>
+        <button type="button" class="mnu-modal-close" onclick="closeAccountModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="mnu-modal-body">
+        <p class="mnu-acc-note">Simpan data PIC &amp; perusahaan Anda agar otomatis terisi saat mengajukan penawaran (RFQ).</p>
+        <div class="mnu-field">
+          <label for="accPicName">Nama / PIC *</label>
+          <input type="text" id="accPicName" placeholder="Nama lengkap Anda">
+        </div>
+        <div class="mnu-field">
+          <label for="accCompany">Perusahaan / Instansi</label>
+          <input type="text" id="accCompany" placeholder="Nama perusahaan">
+        </div>
+        <div class="mnu-field">
+          <label for="accEmail">Email</label>
+          <input type="email" id="accEmail" placeholder="email@perusahaan.com">
+        </div>
+        <div class="mnu-field" style="margin-bottom:0;">
+          <label for="accPhone">No. WhatsApp</label>
+          <input type="tel" id="accPhone" placeholder="08xxxxxxxxxx">
+        </div>
+        <div id="accSavedMsg" class="mnu-acc-saved">Profil tersimpan! Data akan otomatis terisi di form RFQ.</div>
+      </div>
+      <div class="mnu-modal-foot">
+        <button type="button" class="mnu-btn-cancel" onclick="closeAccountModal()">Tutup</button>
+        <button type="button" class="mnu-btn-save" onclick="saveAccountProfile()">Simpan Profil</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* === SHARED NAVBAR V2 JS === */
+    var ACC_STORAGE_KEY = 'mnu_account_profile_v1';
+    var RFQ_KEY_SYNC = 'mnu_rfq_items_v1';
+
+    function toggleMobileMenu() {
+      var d = document.getElementById('mobileDrawer');
+      var s = document.getElementById('navSearchDrop');
+      if (s) s.classList.remove('open');
+      if (d) d.classList.toggle('open');
+    }
+    function closeMobileMenu() {
+      var d = document.getElementById('mobileDrawer');
+      if (d) d.classList.remove('open');
+    }
+    function toggleNavSearch(forceState) {
+      var s = document.getElementById('navSearchDrop');
+      var d = document.getElementById('mobileDrawer');
+      if (d) d.classList.remove('open');
+      if (!s) return;
+      var willOpen = (typeof forceState === 'boolean') ? forceState : !s.classList.contains('open');
+      s.classList.toggle('open', willOpen);
+      if (willOpen) {
+        var inp = document.getElementById('navSearchInput');
+        if (inp) setTimeout(function() { inp.focus(); }, 50);
+      }
+    }
+    function submitNavSearch(e) {
+      if (e) e.preventDefault();
+      var inp = document.getElementById('navSearchInput');
+      var q = inp ? inp.value.trim() : '';
+      
+      window.location.href = 'katalog.html?q=' + encodeURIComponent(q);
+      return false;
+    
+    }
+    function syncNavRfqBadge() {
+      var count = 0;
+      try {
+        var raw = localStorage.getItem(RFQ_KEY_SYNC);
+        if (raw) {
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) count = arr.length;
+        }
+      } catch (err) {}
+      var badge = document.getElementById('navRfqBadge');
+      if (badge) {
+        badge.innerText = count;
+        badge.classList.toggle('empty', count === 0);
+      }
+    }
+    function loadAccountProfileToForm() {
+      try {
+        var raw = localStorage.getItem(ACC_STORAGE_KEY);
+        if (!raw) return;
+        var p = JSON.parse(raw);
+        if (!p) return;
+        var map = [
+          ['accPicName', p.picName], ['accCompany', p.company], ['accEmail', p.email], ['accPhone', p.phone],
+          ['rfqPicName', p.picName], ['rfqCompany', p.company], ['rfqEmail', p.email], ['rfqPhone', p.phone]
+        ];
+        map.forEach(function(pair) {
+          var el = document.getElementById(pair[0]);
+          if (el && pair[1] && (pair[0].indexOf('acc') === 0 || !el.value)) el.value = pair[1];
+        });
+      } catch (err) {}
+    }
+    function openAccountModal() {
+      closeMobileMenu();
+      toggleNavSearch(false);
+      var msg = document.getElementById('accSavedMsg');
+      if (msg) msg.classList.remove('show');
+      loadAccountProfileToForm();
+      var m = document.getElementById('accountModal');
+      if (m) m.classList.add('open');
+    }
+    function closeAccountModal() {
+      var m = document.getElementById('accountModal');
+      if (m) m.classList.remove('open');
+    }
+    function saveAccountProfile() {
+      var profile = {
+        picName: (document.getElementById('accPicName').value || '').trim(),
+        company: (document.getElementById('accCompany').value || '').trim(),
+        email: (document.getElementById('accEmail').value || '').trim(),
+        phone: (document.getElementById('accPhone').value || '').trim()
+      };
+      try { localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(profile)); } catch (err) {}
+      loadAccountProfileToForm();
+      var msg = document.getElementById('accSavedMsg');
+      if (msg) msg.classList.add('show');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      syncNavRfqBadge();
+      loadAccountProfileToForm();
+      var waEl = document.getElementById('navWaBtn');
+      var drWa = document.getElementById('drawerWaBtn');
+      if (waEl && drWa) drWa.href = waEl.href;
+    });
+
   </script>
 </body>
 </html>

@@ -326,6 +326,24 @@
     .section-link:hover { background: var(--navy); color: #ffffff; border-color: var(--navy); }
 
     .slider-shell { position: relative; }
+    /* Efek fade / menghilang di tepi kanan slider */
+.slider-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 72px; /* atur lebar efek memudarnya, misal 60px - 90px */
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Sesuaikan warna fade untuk section Brand (background abu-abu muda) */
+.section-block.alt .slider-shell::after {
+  background: linear-gradient(to right, rgba(248, 250, 252, 0) 0%, #f8fafc 100%);
+}
+
     .slider-track {
       display: flex;
       gap: 14px;

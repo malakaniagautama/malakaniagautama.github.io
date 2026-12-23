@@ -511,9 +511,10 @@
 .industry-icon-box {
   width: 100%;
   aspect-ratio: 1.4 / 1;
-  border: 1.5px solid var(#fff);
+  border: 1.5px solid #ffffff;
   border-radius: 5px;
   background: #ffffff;
+  overflow: hidden;
   color: var(--navy);
   font-size: 38px;
   display: flex;
@@ -526,6 +527,18 @@
   border-color: var(--line);
   box-shadow: var(--shadow-sm);
 }
+.industry-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.05);
+  transition: filter 0.2s ease;
+}
+.industry-card:hover .industry-icon-box img {
+  filter: grayscale(0%);
+}
+    
 .industry-name {
   font-size: 13.5px;
   font-weight: 700;
@@ -1309,7 +1322,7 @@
           '<a class="industry-card" href="' + esc(href) + '">' +
             '<div class="industry-icon-box">' +
   (ind.image
-    ? '<img src="' + esc(ind.image) + '" alt="' + esc(name) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.05);">'
+    ?'<img src="' + esc(ind.image) + '" alt="' + esc(name) + '" loading="lazy">'
     : esc(icon)) +
 '</div>'
  +

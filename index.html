@@ -144,15 +144,15 @@
 .hero-overlay {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   background: linear-gradient(125deg, rgba(7, 31, 61, 0.86) 0%, rgba(11, 57, 112, 0.65) 55%, rgba(12, 74, 110, 0.42) 100%);
   pointer-events: none;
-  background-color: #071f3d;
 }
     .hero-banner::before {
       content: '';
       position: absolute;
       inset: 0;
+      z-index: 1;
       background:
         radial-gradient(circle at 82% 28%, rgba(8, 166, 106, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 14% 86%, rgba(250, 204, 21, 0.12) 0%, transparent 40%);
@@ -160,7 +160,7 @@
     }
     .hero-grid {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
       gap: 36px;
@@ -241,6 +241,10 @@
 
 /* Perlebar area teks hero & beri ruang bawah untuk panel yang menimpa */
 .hero-banner {
+  position: relative;
+  overflow: hidden;
+  background-color: #071f3d;
+  color: #ffffff;
   padding: 34px 0 100px;
 }
 .hero-grid {

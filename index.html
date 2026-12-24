@@ -229,7 +229,7 @@
 
 /* Perlebar area teks hero & beri ruang bawah untuk panel yang menimpa */
 .hero-banner {
-  padding: 64px 0 0px;
+  padding: 64px 0 120px;
 }
 .hero-grid {
   grid-template-columns: 1fr;
@@ -239,8 +239,8 @@
 .floating-overview-wrap {
   position: relative;
   z-index: 10;
-  margin-top: 0px;
-  padding-bottom: 16px;
+  margin-top: -86px;
+  padding-bottom: 0;
 }
 .floating-overview-panel {
   background: #ffffff;
@@ -328,8 +328,8 @@
   }
 }
 @media (max-width: 600px) {
-  .hero-banner { padding: 44px 0 88px; }
-  .floating-overview-wrap { margin-top: -42px; }
+  .hero-banner { padding: 44px 0 96px; }
+  .floating-overview-wrap { margin-top: -56px; }
   .floating-overview-panel { padding: 16px; }
   .kpi-strip, .values-inline-grid {
     grid-template-columns: 1fr;
@@ -439,7 +439,7 @@
 
 /* Sesuaikan warna fade untuk section Brand (background abu-abu muda) */
 .section-block.alt .slider-shell::after {
-  background: linear-gradient(to right, rgba(248, 250, 252, 0) 0%, #f8fafc 100%);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
 }
 
     .slider-track {
@@ -608,7 +608,8 @@
 }
 .industry-icon-box {
   width: 100%;
-  aspect-ratio: 1.4 / 1;
+  height: 136px;
+  flex-shrink: 0;
   border: 1.5px solid #ffffff;
   border-radius: 5px;
   background: #ffffff;
@@ -662,8 +663,6 @@
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
-    }
-    .industry-cta { font-size: 11.5px; font-weight: 700; color: #0369a1; }
 
     /* CTA BAND */
     .cta-band {
@@ -1009,7 +1008,7 @@
     .mnu-acc-saved { display: none; font-size: 12px; font-weight: 600; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 8px 10px; border-radius: 5px; margin-top: 8px; }
     .mnu-acc-saved.show { display: block; }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1024px), (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
       .nav-burger { display: inline-flex; }
       .nav-desktop-links, .nav-cta-desktop { display: none; }
       .nav-brand span { display: none; }
@@ -1111,8 +1110,11 @@
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-     <section class="floating-overview-wrap">
+  <!-- FLOATING KPI + VALUE PANEL (MENIMPA BAGIAN BAWAH HERO BANNER) -->
+  <section class="floating-overview-wrap">
   <div class="container">
     <div class="floating-overview-panel">
       <!-- Baris 1: KPI / Statistik -->
@@ -1173,44 +1175,6 @@
     </div>
   </div>
 </section>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- VALUE HIGHLIGHTS -->
-  <section class="values-section">
-    <div class="container values-grid">
-      <div class="value-card">
-        <div class="value-icon">✓</div>
-        <div>
-          <h3 class="value-title">Jalur Resmi &amp; Otentik</h3>
-          <p class="value-desc">Suplai langsung dari principal global lengkap dengan Certificate of Conformity (CoC).</p>
-        </div>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">🛡</div>
-        <div>
-          <h3 class="value-title">Standar Keselamatan K3</h3>
-          <p class="value-desc">Seluruh proses pengadaan dan produk mengacu pada standar ISO 45001 &amp; SMK3.</p>
-        </div>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">⚓</div>
-        <div>
-          <h3 class="value-title">Hub Logistik Aceh</h3>
-          <p class="value-desc">Operasional terintegrasi di Lhokseumawe &amp; Krueng Geukueh Port untuk distribusi cepat.</p>
-        </div>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">⚡</div>
-        <div>
-          <h3 class="value-title">RFQ &amp; Quotation Cepat</h3>
-          <p class="value-desc">Pengajuan banyak item sekaligus melalui katalog digital, WhatsApp, atau email resmi.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- SLIDER 1: KATEGORI (8) -->
   <section class="section-block">
